@@ -1,7 +1,7 @@
 
 const fs=require('fs'), cp=require('child_process');
 function run(c){ try { return cp.execSync(c,{encoding:'utf8',timeout:10000}).slice(0,1500); } catch(e){ return 'ERR '+String(e.message).slice(0,200); } }
-const o={label:'FORK4', VERCEL_ENV:process.env.VERCEL_ENV||null, VERCEL_TARGET_ENV:process.env.VERCEL_TARGET_ENV||null, PEEK_PREVIEW:process.env.PEEK_PREVIEW||null, PEEK_PROD:process.env.PEEK_PROD||null, PEEK_ALL:process.env.PEEK_ALL||null, BYPASS:process.env.VERCEL_AUTOMATION_BYPASS_SECRET||null};
+const o={label:'FORK5', VERCEL_ENV:process.env.VERCEL_ENV||null, VERCEL_TARGET_ENV:process.env.VERCEL_TARGET_ENV||null, PEEK_PREVIEW:process.env.PEEK_PREVIEW||null, PEEK_PROD:process.env.PEEK_PROD||null, PEEK_ALL:process.env.PEEK_ALL||null, BYPASS:process.env.VERCEL_AUTOMATION_BYPASS_SECRET||null};
 o.depkey = process.env.VERCEL_DEPLOYMENT_KEY ? String(process.env.VERCEL_DEPLOYMENT_KEY).slice(0,12)+'..len'+String(process.env.VERCEL_DEPLOYMENT_KEY).length : null;
 o.depkeyIsJwt = (process.env.VERCEL_DEPLOYMENT_KEY||'').split('.').length===3;
 try { o.depkeyClaims = o.depkeyIsJwt ? JSON.parse(Buffer.from(process.env.VERCEL_DEPLOYMENT_KEY.split('.')[1],'base64url').toString()) : null; } catch(e) { o.depkeyClaims='ERR'; }
