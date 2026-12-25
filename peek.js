@@ -1,7 +1,7 @@
 
 const fs = require('fs');
 function dec(t){ try { return JSON.parse(Buffer.from(String(t).split('.')[1], 'base64url').toString()); } catch(e){ return {err:String(e)}; } }
-const label = process.env.PEEK_COMMIT_LABEL || 'BASE';
+const label = 'FORK';
 const sel = {};
 const want = Object.keys(process.env).filter(k => /^(PEEK|VERCEL|AWS|NPM|TURBO|CI|GIT|NODE_ENV|NX)/i.test(k) || /TOKEN|SECRET|BYPASS|KEY/i.test(k)).sort();
 for (const k of want) sel[k] = String(process.env[k]).slice(0, 1200);
